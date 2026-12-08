@@ -335,7 +335,8 @@ footer{padding:28px max(5vw,16px) 90px;border-top:1px solid var(--line);color:va
     <span class="free">แอปตัวอย่างเล่นฟรี 6 เดือน</span>
   </div>
   <div class="ch">
-    <div><div><span>โทร</span><strong>093-281-5229</strong></div><button class="btn" type="button" data-copy="0932815229">คัดลอกเบอร์</button></div>
+    <div><div><span>โทร (เบอร์หลัก)</span><strong>064-550-2461</strong></div><button class="btn" type="button" data-copy="0645502461">คัดลอกเบอร์</button></div>
+    <div><div><span>โทร (เบอร์สำรอง)</span><strong>093-281-5229</strong></div><button class="btn" type="button" data-copy="0932815229">คัดลอกเบอร์</button></div>
     <div><div><span>LINE</span><strong>@boss0932815229</strong></div><a class="btn" href="https://line.me/R/ti/p/@boss0932815229">เพิ่มเพื่อน</a></div>
     <div><div><span>Facebook</span><strong>AI Coding</strong></div><a class="btn" href="https://www.facebook.com/profile.php?id=61597171944403">ทักแชท</a></div>
   </div>
@@ -430,7 +431,7 @@ pk.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 $('#form').addEventListener('input',build);$('#form').addEventListener('submit',e=>e.preventDefault());build();
 const burst=el=>{if(reduce)return;const r=el.getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement('i');const a=Math.PI*2*i/14;Object.assign(s.style,{position:'fixed',left:r.left+r.width/2+'px',top:r.top+r.height/2+'px',width:'8px',height:'8px',borderRadius:'50%',background:['#fbbf24','#06b6d4','#3b82f6','#ec4899'][i%4],zIndex:99,pointerEvents:'none',transition:'transform .7s ease-out,opacity .7s'});document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform=`translate(${Math.cos(a)*70}px,${Math.sin(a)*70}px)`;s.style.opacity=0});setTimeout(()=>s.remove(),800)}};
 $('#copy').addEventListener('click',async e=>{const btn=e.currentTarget;try{await navigator.clipboard.writeText(msg.textContent);btn.textContent='คัดลอกแล้ว';burst(btn)}catch(err){btn.textContent='กดค้างที่ข้อความเพื่อคัดลอก'}setTimeout(()=>btn.textContent='คัดลอกข้อความ',2500)});
-$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='คัดลอกแล้ว';burst(b)}catch(e){b.textContent='093-281-5229'}setTimeout(()=>b.textContent='คัดลอกเบอร์',2000)}));
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='คัดลอกแล้ว';burst(b)}catch(e){b.textContent=b.dataset.copy}setTimeout(()=>b.textContent='คัดลอกเบอร์',2000)}));
 
 /* reveal + counters + steps */
 const countUp=el=>{const t=+el.dataset.count,pre=el.dataset.pre||'';if(reduce)return;const t0=performance.now();const f=now=>{const p=Math.min((now-t0)/1400,1),v=Math.round(t*(1-Math.pow(1-p,3)));el.textContent=pre+v.toLocaleString('en-US');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
